@@ -197,19 +197,19 @@ button:hover {
     color: var(--secondary-color);
 }
 
-
 /* Список ссылок */
 
 #links-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+    align-items: start;
 }
-
 
 /* Карточки ссылок */
 
 .link-card {
+    min-width: 0;
     padding: 20px;
 
     background-color: var(--card-color);
@@ -262,7 +262,6 @@ button:hover {
     background-color: #a83240;
 }
 
-
 /* Пустой список */
 
 #empty-state {
@@ -279,7 +278,6 @@ button:hover {
     margin-bottom: 20px;
     color: var(--secondary-color);
 }
-
 
 
 /* Диалоговое окно */
@@ -401,7 +399,7 @@ dialog h2 {
 }
 
 
-/* Адаптация под мобильные устройства */
+/* адаптация под телефон */
 
 @media (max-width: 700px) {
     .header {
@@ -436,9 +434,7 @@ dialog h2 {
     }
 }
 
-
-/* Кнопки управления карточкой */
-
+/* кнопки управления карточкой */
 
 .link-card .card-actions button {
     display: inline-block;
@@ -466,11 +462,102 @@ dialog h2 {
     background-color: #a83240;
 }
 
-/* Расположение кнопок управления карточкой */
-
 .link-card .card-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 18px;
+}
+
+.link-card .card-actions button {
+    flex: 0 1 auto;
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* категории */
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.category-item .category-select-button {
+    flex: 1;
+    width: auto;
+    margin: 0;
+    text-align: left;
+}
+
+.category-item .category-count {
+    color: var(--secondary-text-color, #999);
+    font-size: 12px;
+}
+
+.category-item .edit-category-button,
+.category-item .delete-category-button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    color: var(--secondary-text-color, #aaa);
+    font-size: 16px;
+}
+
+.category-item .edit-category-button:hover {
+    background-color: #353744;
+    color: white;
+}
+
+.category-item .delete-category-button:hover {
+    background-color: #7f3038;
+    color: white;
+}
+
+.navigation button.active,
+.category-select-button.active {
+    background-color: #353744;
+    color: white;
+}
+
+.link-card .card-actions .favorite-button {
+    background-color: #353744;
+    color: #d5d5df;
+}
+
+.link-card .card-actions .favorite-button:hover {
+    background-color: #454858;
+}
+
+.link-card .card-actions .favorite-button.is-favorite {
+    background-color: #665225;
+    color: #ffdf83;
+}
+
+.link-card .card-actions .favorite-button.is-favorite:hover {
+    background-color: #82672e;
+}
+
+.link-category-label {
+    display: block;
+    width: fit-content;
+    min-height: 26px;
+    margin: 10px 0;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background-color: #353744;
+    color: #c9cbe0;
+    font-size: 12px;
+}
+
+.link-category-label.empty {
+    visibility: hidden;
+}
+
+[hidden] {
+    display: none !important;
 }
